@@ -1,0 +1,68 @@
+Q5. HACK ASSEMBLER TOOLCHAIN VS. REAL TOOLCHAIN
+
+HACK ASSEMBLER
+The Hack assembler translates Hack assembly language (.asm) into 16-bit
+machine-code instructions (.hack). It resolves labels and predefined symbols
+to addresses, then encodes A-instructions and C-instructions. The resulting
+machine code can be loaded into the Hack instruction memory.
+
+Flow:
+Hack Assembly (.asm)
+    |
+    v
+Hack Assembler
+(symbol resolution + instruction encoding)
+    |
+    v
+Hack Machine Code (.hack)
+    |
+    v
+Hack ROM / CPU execution
+
+REAL-WORLD C TOOLCHAIN
+C source files (.c)
+    |
+    v
+Compiler
+(C source -> assembly)
+    |
+    v
+Assembly files (.s)
+    |
+    v
+Assembler
+(assembly -> object files)
+    |
+    v
+Object files (.o)
+    |
+    v
+Linker  <---- Libraries / other object files
+(combines files, resolves external symbols)
+    |
+    v
+Executable
+    |
+    v
+Loader
+(loads program into memory, prepares execution)
+    |
+    v
+CPU executes the program
+
+MAIN COMPARISON
+The Hack toolchain is deliberately simple and directly converts one Hack
+assembly program into Hack machine code. A typical C toolchain has more stages
+because programs may contain multiple source files and libraries. The linker
+joins these pieces, and the loader prepares the executable for the operating
+system and CPU.
+
+TOOL ROLES
+- Compiler: Translates high-level C source code into assembly language (or an
+  intermediate representation followed by assembly).
+- Assembler: Converts assembly instructions into machine-code object files and
+  records symbol/relocation information.
+- Linker: Combines object files and libraries, resolves external references,
+  and creates an executable.
+- Loader: Loads the executable into memory, performs required loading/
+  relocation work, and starts program execution.

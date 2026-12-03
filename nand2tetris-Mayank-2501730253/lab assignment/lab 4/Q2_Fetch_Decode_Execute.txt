@@ -1,0 +1,27 @@
+Q2. FETCH-DECODE-EXECUTE TIMING
+
+In the Hack CPU, instruction memory is addressed by the program counter.
+The instruction appears from ROM, its fields drive the CPU control and ALU
+combinational logic, and the register or memory state is updated at the active
+clock edge. Therefore, fetch, decode and execute are not three separate clock
+cycles in the standard Hack CPU; they are stages within one instruction cycle.
+
+Instruction-cycle observations:
+- Cycle 1: @5
+  Fetch: during ROM access.
+  Decode: after instruction bits are available.
+  Execute/state update: at the end of Cycle 1, A becomes 5.
+- Cycle 2: D=A
+  Fetch: during ROM access.
+  Decode: control/ALU fields are decoded.
+  Execute/state update: at the end of Cycle 2, D becomes 5.
+- Cycle 3: @3
+  Fetch: during ROM access.
+  Decode: after instruction bits are available.
+  Execute/state update: at the end of Cycle 3, A becomes 3.
+
+Waveform validation:
+Observe PC and instruction first, then the decoded control bits and ALU
+signals, and finally the register outputs after the clock edge. The exact
+sub-cycle display position depends on the simulator's waveform sampling
+convention; the architectural completion point is the state-update clock edge.
