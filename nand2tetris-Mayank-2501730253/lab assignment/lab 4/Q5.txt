@@ -1,0 +1,5 @@
+Mayank | Roll No. 2501730253
+Q5: Hack assembler vs real toolchain
+TODO: Draw both flows
+TODO: Explain compiler, assembler, linker, loader in your words
+

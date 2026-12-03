@@ -1,0 +1,5 @@
+Mayank | Roll No. 2501730253
+Q2: Fetch-decode-execute timing
+TODO: Pick 3 instructions from your Q1 program
+TODO: For each, explain when fetch, decode and state update complete
+
